@@ -52,10 +52,10 @@
     superhard: {
       id: 'superhard',
       label: 'Siêu khó',
-      subtitle: '10 × 16 ô • 36 sticker',
+      subtitle: '10 × 16 ô • 61 sticker',
       rows: 10,
       cols: 16,
-      animalCount: 36,
+      animalCount: 61,
       baseTime: 340,
       minTime: 175,
       initialHints: 3,

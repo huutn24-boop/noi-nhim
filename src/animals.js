@@ -24,7 +24,12 @@
     'Cố lên nào', 'Ôm thỏ hồng', 'Gõ MacBook', 'Chăm đọc sách', 'Bắn pháo giấy', 'Tốt nghiệp vui',
     'Vẫy tay thân thiện', 'Trái tim ngập tràn', 'Nâng cằm rạng rỡ', 'Thắc mắc nhẹ', 'Thả like tia nắng', 'Nháy mắt xinh',
     'Bất ngờ quá', 'Khóc tuôn trào', 'Gối tay ngủ ngoan', 'Hờn dỗi lắm nha', 'Thổi nụ hôn', 'Bắn tim đáng yêu',
-    'Quyết tâm cao', 'Ôm gối tim hồng', 'Giơ tay OK', 'Reo vui hớn hở', 'Ăn mừng tung hoa', 'Tốt nghiệp lấp lánh'
+    'Quyết tâm cao', 'Ôm gối tim hồng', 'Giơ tay OK', 'Reo vui hớn hở', 'Ăn mừng tung hoa', 'Tốt nghiệp lấp lánh',
+    'Chào Hi!', 'Thả tim hai tay', 'Ôm má mơ màng', 'Hỏi chấm nhẹ', 'Chạm cằm suy tư', 'Giơ tay OK!',
+    'Ngạc nhiên Ồ!', 'Cau mày giận dỗi', 'Rối não phồng má', 'Nháy mắt tim hồng', 'Ăn snack giòn rụm', 'Uống trà sữa',
+    'Ngủ ngoan ZzZ', 'Khóc nhè nức nở', 'Đeo kính ngầu', 'Ghi chép chăm chỉ', 'Làm việc laptop', 'Đọc sách tím',
+    'Ôm bó hoa hồng', 'Ôm gấu thỏ kem', 'Chụp ảnh kỷ niệm', 'Đội nón cói nắng vàng', 'Cố lên nha!', 'Bắn tim dịu dàng',
+    'Dễ thương quá'
   ];
 
   var ANIMALS = NAMES.map(function (name, index) {
