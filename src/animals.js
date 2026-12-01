@@ -7,120 +7,38 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var ANIMALS = [
-    {
-      id: 'sticker_cry',
-      name: 'Mếu máo 1',
-      kind: 'sticker',
-      bg: '#E8F4FF',
-      accent: '#3B82F6',
-      image: 'assets/tiles/tile_01.png'
-    },
-    {
-      id: 'sticker_hmph',
-      name: 'Giận dỗi',
-      kind: 'sticker',
-      bg: '#FFF1E6',
-      accent: '#EA580C',
-      image: 'assets/tiles/tile_02.png'
-    },
-    {
-      id: 'sticker_icecream',
-      name: 'Kem dâu',
-      kind: 'sticker',
-      bg: '#FFEFF5',
-      accent: '#EC4899',
-      image: 'assets/tiles/tile_03.png'
-    },
-    {
-      id: 'sticker_sob',
-      name: 'Khóc nhè',
-      kind: 'sticker',
-      bg: '#F3EEFF',
-      accent: '#7C3AED',
-      image: 'assets/tiles/tile_04.png'
-    },
-    {
-      id: 'sticker_wink',
-      name: 'Nháy mắt',
-      kind: 'sticker',
-      bg: '#FEF9C3',
-      accent: '#CA8A04',
-      image: 'assets/tiles/tile_05.png'
-    },
-    {
-      id: 'sticker_kiss',
-      name: 'Thả tim',
-      kind: 'sticker',
-      bg: '#FFE8F0',
-      accent: '#E11D48',
-      image: 'assets/tiles/tile_06.png'
-    },
-    {
-      id: 'photo_aodai_front',
-      name: 'Áo dài xanh',
-      kind: 'photo',
-      bg: '#E8F2FF',
-      accent: '#2563EB',
-      image: 'assets/tiles/tile_07.png'
-    },
-    {
-      id: 'photo_aodai_side',
-      name: 'Dáng áo dài',
-      kind: 'photo',
-      bg: '#E6FAFE',
-      accent: '#0891B2',
-      image: 'assets/tiles/tile_08.png'
-    },
-    {
-      id: 'photo_lake',
-      name: 'Du thuyền hồ',
-      kind: 'photo',
-      bg: '#ECFDF5',
-      accent: '#059669',
-      image: 'assets/tiles/tile_09.png'
-    },
-    {
-      id: 'photo_cafe',
-      name: 'Góc cà phê',
-      kind: 'photo',
-      bg: '#FEF3C7',
-      accent: '#D97706',
-      image: 'assets/tiles/tile_10.png'
-    },
-    {
-      id: 'photo_wall',
-      name: 'Chống cằm',
-      kind: 'photo',
-      bg: '#FFF7ED',
-      accent: '#EA580C',
-      image: 'assets/tiles/tile_11.png'
-    },
-    {
-      id: 'photo_mountain',
-      name: 'Đỉnh núi xanh',
-      kind: 'photo',
-      bg: '#ECFCCB',
-      accent: '#65A30D',
-      image: 'assets/tiles/tile_12.png'
-    },
-    {
-      id: 'photo_hall',
-      name: 'Hội trường',
-      kind: 'photo',
-      bg: '#EFF6FF',
-      accent: '#0284C7',
-      image: 'assets/tiles/tile_13.png'
-    },
-    {
-      id: 'photo_selfie',
-      name: 'Tạo dáng xinh',
-      kind: 'photo',
-      bg: '#FDF2F8',
-      accent: '#DB2777',
-      image: 'assets/tiles/tile_14.png'
-    }
+  var PALETTE = [
+    { bg: '#FFF4E6', accent: '#EA580C' },
+    { bg: '#FFEBF2', accent: '#E11D48' },
+    { bg: '#ECFDF5', accent: '#059669' },
+    { bg: '#EFF6FF', accent: '#2563EB' },
+    { bg: '#F3EEFF', accent: '#7C3AED' },
+    { bg: '#FEF9C3', accent: '#CA8A04' },
+    { bg: '#E6FAFE', accent: '#0891B2' },
+    { bg: '#FFF0E0', accent: '#D97706' }
   ];
+
+  var NAMES = [
+    'Chào buổi sáng', 'Chống cằm tim', 'Bắn tim tay', 'Nháy mắt giơ V', 'Ngạc nhiên che miệng', 'Làm tim hai tay',
+    'Suy nghĩ dấu hỏi', 'Phồng má dỗi', 'Cười tít mắt', 'Ngủ gật Zzz', 'Khóc nhè', 'Tuyệt vời sao vàng',
+    'Cố lên nào', 'Ôm thỏ hồng', 'Gõ MacBook', 'Chăm đọc sách', 'Bắn pháo giấy', 'Tốt nghiệp vui',
+    'Vẫy tay thân thiện', 'Trái tim ngập tràn', 'Nâng cằm rạng rỡ', 'Thắc mắc nhẹ', 'Thả like tia nắng', 'Nháy mắt xinh',
+    'Bất ngờ quá', 'Khóc tuôn trào', 'Gối tay ngủ ngoan', 'Hờn dỗi lắm nha', 'Thổi nụ hôn', 'Bắn tim đáng yêu',
+    'Quyết tâm cao', 'Ôm gối tim hồng', 'Giơ tay OK', 'Reo vui hớn hở', 'Ăn mừng tung hoa', 'Tốt nghiệp lấp lánh'
+  ];
+
+  var ANIMALS = NAMES.map(function (name, index) {
+    var num = String(index + 1).padStart(2, '0');
+    var tone = PALETTE[index % PALETTE.length];
+    return {
+      id: 'sticker_' + num,
+      name: name,
+      kind: 'sticker',
+      bg: tone.bg,
+      accent: tone.accent,
+      image: 'assets/tiles/tile_' + num + '.png'
+    };
+  });
 
   var ANIMAL_MAP = Object.create(null);
   for (var i = 0; i < ANIMALS.length; i++) {

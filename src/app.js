@@ -185,13 +185,13 @@
   }
 
   function initStaticUI() {
-    var mascot = Animals.getAnimal('sticker_kiss') || Animals.ANIMALS[0];
+    var mascot = Animals.getAnimal('sticker_06') || Animals.ANIMALS[0];
     if (mascot && els.brandMascot) {
       els.brandMascot.innerHTML = '<img src="' + mascot.image + '" alt="" draggable="false" />';
     }
 
     if (els.lobbyStickers) {
-      var showcaseIds = ['sticker_icecream', 'sticker_kiss', 'sticker_wink'];
+      var showcaseIds = ['sticker_03', 'sticker_06', 'sticker_18'];
       els.lobbyStickers.innerHTML = showcaseIds
         .map(function (id) {
           var item = Animals.getAnimal(id);
@@ -236,7 +236,7 @@
 
     els.lobbyPreview.innerHTML =
       '<span class="tier-badge badge-' + previewDiff.id + '">' + previewDiff.label + '</span>' +
-      '<span><strong>Màn ' + formatNumber(lvl) + '</strong> (' + previewDiff.rows + '×' + previewDiff.cols + ' ô, ' + previewDiff.animalCount + ' ảnh)</span>' +
+      '<span><strong>Màn ' + formatNumber(lvl) + '</strong> (' + previewDiff.rows + '×' + previewDiff.cols + ' ô, ' + previewDiff.animalCount + ' sticker)</span>' +
       '<span>• ' + previewGravity.icon + ' ' + previewGravity.label + '</span>' +
       '<span>• ' + timeText + '</span>';
 

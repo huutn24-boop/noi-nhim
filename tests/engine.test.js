@@ -255,19 +255,20 @@ test('resolveMove detects deadlock and auto-shuffles into playable state', () =>
   assert.equal(Engine.countRemainingTiles(reshuffled), 16);
 });
 
-test('animals catalog has 14 unique entries with existing tile images', () => {
-  assert.equal(Animals.ANIMALS.length, 14);
+test('animals catalog has 36 unique sticker entries with existing tile images', () => {
+  assert.equal(Animals.ANIMALS.length, 36);
   const seen = new Set();
   for (const a of Animals.ANIMALS) {
     assert.ok(a.id && !seen.has(a.id));
     seen.add(a.id);
     assert.ok(a.name.length > 0);
+    assert.equal(a.kind, 'sticker');
     assert.ok(a.image && a.image.startsWith('assets/tiles/'));
     const fullPath = path.join(__dirname, '..', a.image);
     assert.ok(fs.existsSync(fullPath), `Missing image asset: ${fullPath}`);
   }
-  assert.equal(Animals.getAnimal('sticker_kiss').kind, 'sticker');
-  assert.equal(Animals.getAnimal('photo_aodai_front').kind, 'photo');
+  assert.equal(Animals.getAnimal('sticker_01').kind, 'sticker');
+  assert.equal(Animals.getAnimal('sticker_36').kind, 'sticker');
 });
 
 test('full playthrough completes cleanly across all difficulties and gravity modes', () => {
