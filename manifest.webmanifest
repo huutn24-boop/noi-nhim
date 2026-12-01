@@ -1,0 +1,18 @@
+{
+  "name": "Noi Nhim",
+  "short_name": "Noi Nhim",
+  "description": "Game Noi Nhim (Onet) 9.999 man choi tu De den Sieu kho",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f1e5",
+  "theme_color": "#f7f1e5",
+  "icons": [
+    {
+      "src": "./assets/tiles/tile_06.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

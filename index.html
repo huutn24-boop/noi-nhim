@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f1e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Noi Nhim — Nối Nhím</title>
+  <link rel="icon" type="image/png" href="assets/tiles/tile_06.png" />
+  <link rel="apple-touch-icon" href="assets/tiles/tile_06.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="src/animals.js"></script>
+  <script defer src="src/engine.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <!-- Sảnh chờ (Lobby) -->
+  <main class="lobby-screen" id="lobbyScreen">
+    <div class="lobby-card">
+      <header class="lobby-hero">
+        <div class="lobby-title-wrap">
+          <div class="lobby-stickers" id="lobbyStickers" aria-hidden="true"></div>
+          <div>
+            <h1>Nối Nhím</h1>
+            <p class="lobby-subtitle">Chinh phục màn <strong>1 – 9.999</strong> • Từ <strong>Dễ</strong> đến <strong>Siêu khó</strong></p>
+          </div>
+        </div>
+
+        <div class="lobby-stats">
+          <div class="lobby-stat">
+            <span class="label">Kỷ lục điểm</span>
+            <strong id="lobbyBestScore">0</strong>
+          </div>
+          <div class="lobby-stat">
+            <span class="label">Màn cao nhất</span>
+            <strong id="lobbyBestLevel">1</strong>
+          </div>
+          <div class="lobby-stat">
+            <span class="label">Đã qua</span>
+            <strong id="lobbyClearedCount">0 màn</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="lobby-section" aria-label="Chọn độ khó">
+        <div class="section-heading">
+          <h2>1. Chọn độ khó</h2>
+          <span class="section-hint">Chế độ Tự động sẽ tăng dần từ Dễ → Vừa → Khó → Siêu khó theo màn</span>
+        </div>
+
+        <div class="diff-grid" role="group" aria-label="Độ khó">
+          <button type="button" class="diff-card active" data-lobby-diff="auto">
+            <div class="diff-top">
+              <span class="diff-name">Tự động</span>
+              <span class="diff-badge badge-auto">Theo màn</span>
+            </div>
+            <span class="diff-meta">Màn 1–5 Dễ • 6–20 Vừa • 21–60 Khó • 61+ Siêu khó</span>
+          </button>
+
+          <button type="button" class="diff-card" data-lobby-diff="easy">
+            <div class="diff-top">
+              <span class="diff-name">Dễ</span>
+              <span class="diff-badge badge-easy">6×8</span>
+            </div>
+            <span class="diff-meta">48 ô • 10 loại ảnh • Thoải mái</span>
+          </button>
+
+          <button type="button" class="diff-card" data-lobby-diff="classic">
+            <div class="diff-top">
+              <span class="diff-name">Vừa</span>
+              <span class="diff-badge badge-classic">8×12</span>
+            </div>
+            <span class="diff-meta">96 ô • 12 loại ảnh • Cân bằng</span>
+          </button>
+
+          <button type="button" class="diff-card" data-lobby-diff="hard">
+            <div class="diff-top">
+              <span class="diff-name">Khó</span>
+              <span class="diff-badge badge-hard">8×16</span>
+            </div>
+            <span class="diff-meta">128 ô • 14 loại ảnh • Thử thách</span>
+          </button>
+
+          <button type="button" class="diff-card" data-lobby-diff="superhard">
+            <div class="diff-top">
+              <span class="diff-name">Siêu khó</span>
+              <span class="diff-badge badge-superhard">10×16</span>
+            </div>
+            <span class="diff-meta">160 ô • Ít trợ giúp • ×2 điểm</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="lobby-section" aria-label="Chọn chế độ và màn chơi">
+        <div class="lobby-row">
+          <div class="lobby-col">
+            <div class="section-heading">
+              <h2>2. Chế độ chơi</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="Chế độ chơi">
+              <button type="button" class="seg-btn active" data-lobby-mode="campaign">Vượt màn</button>
+              <button type="button" class="seg-btn" data-lobby-mode="zen">Thư giãn</button>
+              <button type="button" class="seg-btn" data-lobby-mode="rush">Tốc độ</button>
+            </div>
+          </div>
+
+          <div class="lobby-col">
+            <div class="section-heading">
+              <h2>3. Chọn màn (1 – 9.999)</h2>
+            </div>
+            <div class="level-picker">
+              <button type="button" class="step-btn" data-level-step="-10" title="Giảm 10 màn">-10</button>
+              <button type="button" class="step-btn" data-level-step="-1" title="Giảm 1 màn">-1</button>
+              <input
+                type="number"
+                id="lobbyLevelInput"
+                class="level-input"
+                min="1"
+                max="9999"
+                value="1"
+                aria-label="Số màn chơi từ 1 đến 9999"
+              />
+              <button type="button" class="step-btn" data-level-step="1" title="Tăng 1 màn">+1</button>
+              <button type="button" class="step-btn" data-level-step="10" title="Tăng 10 màn">+10</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-levels" role="group" aria-label="Mốc màn nhanh">
+          <button type="button" class="chip-btn" data-quick-level="1">Màn 1</button>
+          <button type="button" class="chip-btn" data-quick-level="10">Màn 10</button>
+          <button type="button" class="chip-btn" data-quick-level="50">Màn 50</button>
+          <button type="button" class="chip-btn" data-quick-level="100">Màn 100</button>
+          <button type="button" class="chip-btn" data-quick-level="500">Màn 500</button>
+          <button type="button" class="chip-btn" data-quick-level="1000">Màn 1.000</button>
+          <button type="button" class="chip-btn" data-quick-level="9999">Màn 9.999</button>
+        </div>
+
+        <div class="lobby-preview" id="lobbyPreview"></div>
+      </section>
+
+      <footer class="lobby-actions">
+        <div class="lobby-util-btns">
+          <button type="button" class="action-btn" id="btnLobbyRules">❓ Luật chơi</button>
+          <button type="button" class="action-btn" id="btnLobbySound">
+            <span id="lobbySoundText">🔊 Âm thanh</span>
+          </button>
+        </div>
+
+        <div class="lobby-play-btns">
+          <button type="button" class="action-btn" id="btnLobbyResume" hidden>Tiếp tục Màn 1</button>
+          <button type="button" class="action-btn primary play-cta" id="btnLobbyPlay">▶ Vào chơi Màn 1</button>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Màn hình chơi (Game Screen) -->
+  <div class="app-shell" id="gameScreen" hidden>
+    <header class="hud-header">
+      <div class="brand">
+        <div class="brand-badge" id="brandMascot" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1>Nối Nhím</h1>
+          <div class="level-pill" id="levelPill" title="Luật dịch chuyển của màn hiện tại">
+            <span id="levelLabel">Màn 1 / 9999</span>
+            <span class="tier-badge badge-easy" id="tierBadge">Dễ</span>
+            <span class="gravity-icon" id="gravityIcon">•</span>
+            <span id="gravityLabel">Giữ nguyên</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <span class="stat-label">Điểm</span>
+          <span class="stat-value" id="scoreVal">0</span>
+        </div>
+
+        <div class="stat-card stat-best-card">
+          <span class="stat-label">Kỷ lục</span>
+          <span class="stat-value" id="bestVal">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Còn lại</span>
+          <span class="stat-value" id="pairsVal">48 cặp</span>
+        </div>
+
+        <div class="stat-card timer-card" id="timerCard">
+          <div class="timer-top">
+            <span class="stat-label">Thời gian</span>
+            <span class="stat-value" id="timerVal">05:00</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="timerFill"></div>
+          </div>
+        </div>
+
+        <div class="combo-badge" id="comboBadge">
+          <span class="combo-text" id="comboVal">Combo ×1</span>
+          <div class="combo-track">
+            <div class="combo-fill" id="comboFill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Điều khiển trò chơi">
+      <div class="toolbar-group toolbar-left">
+        <button type="button" class="action-btn" id="btnLobby" title="Quay về sảnh chờ chọn màn &amp; độ khó">
+          <span class="btn-ico" aria-hidden="true">🏠</span>
+          <span class="btn-label">Sảnh chờ</span>
+        </button>
+      </div>
+
+      <div class="toolbar-group toolbar-right">
+        <button type="button" class="action-btn" id="btnHint" title="Gợi ý một cặp nối được (Phím H)">
+          <span class="btn-ico" aria-hidden="true">💡</span>
+          <span class="btn-label">Gợi ý</span>
+          <span class="count-chip" id="hintCount">5</span>
+        </button>
+
+        <button type="button" class="action-btn" id="btnShuffle" title="Đảo vị trí các ô còn lại (Phím R)">
+          <span class="btn-ico" aria-hidden="true">🔀</span>
+          <span class="btn-label">Đảo bài</span>
+          <span class="count-chip" id="shuffleCount">3</span>
+        </button>
+
+        <button type="button" class="action-btn" id="btnPause" title="Tạm dừng / Tiếp tục (Phím P)">
+          <span class="btn-ico" id="pauseBtnIco" aria-hidden="true">⏸</span>
+          <span class="btn-label" id="pauseBtnText">Tạm dừng</span>
+        </button>
+
+        <button type="button" class="action-btn" id="btnSound" title="Bật / Tắt âm thanh (Phím M)">
+          <span class="btn-ico" id="soundBtnIco" aria-hidden="true">🔊</span>
+          <span class="btn-label" id="soundBtnText">Âm thanh</span>
+        </button>
+
+        <button type="button" class="action-btn" id="btnRestart" title="Chơi lại màn hiện tại">
+          <span class="btn-ico" aria-hidden="true">🔄</span>
+          <span class="btn-label">Chơi lại</span>
+        </button>
+
+        <button type="button" class="action-btn" id="btnRules" title="Xem luật chơi">
+          <span class="btn-ico" aria-hidden="true">❓</span>
+          <span class="btn-label">Luật chơi</span>
+        </button>
+      </div>
+    </section>
+
+    <main class="stage-wrapper" id="stageWrapper">
+      <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+      <div class="board-tray" id="boardTray">
+        <div class="board-grid" id="boardGrid" role="grid" aria-label="Bàn cờ nối hình"></div>
+        <svg class="connection-overlay" id="connectionSvg" aria-hidden="true"></svg>
+        <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+        <div class="pause-curtain" id="pauseCurtain" hidden>
+          <h2>Đang tạm dừng</h2>
+          <p>Nhấn tiếp tục hoặc phím <strong>P</strong> để chơi tiếp.</p>
+          <button type="button" class="action-btn primary" id="btnResume">▶ Tiếp tục chơi</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-bar">
+      <span>Chọn 2 hình giống nhau nối bằng tối đa <strong>3 đoạn thẳng</strong> (≤ 2 lần rẽ), có thể đi vòng qua viền ngoài.</span>
+      <span>Phím tắt: <span class="kbd">H</span> Gợi ý · <span class="kbd">R</span> Đảo bài · <span class="kbd">P</span> Tạm dừng · <span class="kbd">M</span> Âm thanh</span>
+    </footer>
+  </div>
+
+  <!-- Result Modal (Level Clear / Game Over) -->
+  <div class="modal-backdrop" id="resultModal" hidden role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="resultTitle">Hoàn thành màn chơi!</h2>
+      </div>
+      <div class="modal-stars" id="resultStars">⭐⭐⭐</div>
+      <p id="resultSubtitle" style="margin:0;color:var(--text-muted);text-align:center;font-size:0.94rem;"></p>
+
+      <div class="modal-summary">
+        <div class="summary-box">
+          <div class="label">Tổng điểm</div>
+          <div class="val" id="modalScore">0</div>
+        </div>
+        <div class="summary-box">
+          <div class="label" id="modalExtraLabel">Thưởng thời gian</div>
+          <div class="val" id="modalExtraVal">+0</div>
+        </div>
+      </div>
+
+      <div class="next-rule-note" id="nextRuleNote"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="action-btn" id="btnModalLobby">🏠 Sảnh chờ</button>
+        <button type="button" class="action-btn" id="btnModalRestart">🔄 Chơi lại</button>
+        <button type="button" class="action-btn primary" id="btnModalNext">Tiếp tục →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-backdrop" id="rulesModal" hidden role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="rulesTitle">Cách chơi Nối Nhím</h2>
+        <button type="button" class="close-icon-btn" id="btnCloseRules" aria-label="Đóng">✕</button>
+      </div>
+      <ul class="rules-list">
+        <li><strong>Mục tiêu:</strong> Nối hết các cặp hình giống nhau trước khi hết giờ từ <strong>Màn 1 đến Màn 9.999</strong>.</li>
+        <li><strong>Đường nối hợp lệ:</strong> Đường đi gồm các đoạn ngang/dọc không bị ô khác chắn, tối đa <strong>2 góc rẽ vuông (≤ 3 đoạn thẳng)</strong> và được phép vòng ra viền ngoài bàn chơi.</li>
+        <li><strong>Độ khó tăng dần:</strong> <strong>Dễ</strong> (6×8), <strong>Vừa</strong> (8×12), <strong>Khó</strong> (8×16), và <strong>Siêu khó</strong> (10×16 — 160 ô, ít trợ giúp, điểm ×2).</li>
+        <li><strong>Tự động đảo bài:</strong> Nếu bàn chơi hết nước đi hợp lệ, hệ thống sẽ tự động xáo trộn miễn phí cho bạn.</li>
+      </ul>
+
+      <div class="gravity-grid" id="gravityLegend"></div>
+
+      <div class="modal-actions" style="margin-top:16px;">
+        <button type="button" class="action-btn primary" id="btnOkRules">Đã hiểu, chơi thôi!</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
