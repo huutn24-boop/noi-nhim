@@ -193,10 +193,18 @@ test('levels 1..9999 clamping, auto difficulty progression, and time limits work
 
   const timeLv1 = Engine.getTimeLimitForLevel('auto', 1, 'campaign');
   const timeLv9999 = Engine.getTimeLimitForLevel('auto', 9999, 'campaign');
-  assert.ok(timeLv1 >= 160);
+  assert.equal(timeLv1, 600);
+  assert.equal(Engine.getTimeLimitForLevel('classic', 1, 'campaign'), 640);
+  assert.equal(Engine.getTimeLimitForLevel('hard', 1, 'campaign'), 680);
+  assert.equal(Engine.getTimeLimitForLevel('superhard', 1, 'campaign'), 660);
   assert.equal(timeLv9999, Engine.DIFFICULTIES.superhard.minTime);
+  assert.ok(timeLv9999 >= 300);
   assert.equal(Engine.getTimeLimitForLevel('superhard', 9999, 'zen'), 0);
-  assert.ok(Engine.getTimeLimitForLevel('superhard', 9999, 'rush') >= 45);
+  assert.equal(
+    Engine.getTimeLimitForLevel('easy', 1, 'rush'),
+    Math.round(Engine.DIFFICULTIES.easy.baseTime * 0.68)
+  );
+  assert.ok(Engine.getTimeLimitForLevel('superhard', 9999, 'rush') >= 200);
 });
 
 test('transposeBoard swaps dimensions cleanly and preserves valid paths for portrait mobile', () => {

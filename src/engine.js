@@ -17,8 +17,8 @@
       rows: 6,
       cols: 8,
       animalCount: 12,
-      baseTime: 180,
-      minTime: 85,
+      baseTime: 600,
+      minTime: 300,
       initialHints: 6,
       initialShuffles: 4,
       scoreMultiplier: 1
@@ -30,8 +30,8 @@
       rows: 8,
       cols: 12,
       animalCount: 16,
-      baseTime: 280,
-      minTime: 140,
+      baseTime: 640,
+      minTime: 320,
       initialHints: 5,
       initialShuffles: 3,
       scoreMultiplier: 1.2
@@ -43,8 +43,8 @@
       rows: 8,
       cols: 16,
       animalCount: 24,
-      baseTime: 360,
-      minTime: 175,
+      baseTime: 680,
+      minTime: 340,
       initialHints: 4,
       initialShuffles: 3,
       scoreMultiplier: 1.5
@@ -56,8 +56,8 @@
       rows: 10,
       cols: 16,
       animalCount: 61,
-      baseTime: 340,
-      minTime: 175,
+      baseTime: 660,
+      minTime: 330,
       initialHints: 3,
       initialShuffles: 2,
       scoreMultiplier: 2
